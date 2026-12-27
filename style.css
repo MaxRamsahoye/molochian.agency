@@ -80,12 +80,9 @@ button { font: inherit; cursor: pointer; }
 .custom-bar body { padding-right: var(--bar); }
 .custom-bar .progress { display: block; position: fixed; z-index: 5; top: 0; right: 0; bottom: 0; width: var(--bar); background: var(--bg); border-left: 1px solid var(--rule); cursor: pointer; touch-action: none; user-select: none; }
 .progress .fill { position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: top; }
-.progress svg { position: absolute; top: 0; right: 0; width: 34px; height: 34px; fill: var(--accent); stroke: var(--bg); stroke-width: 1.4; paint-order: stroke; cursor: grab; }
-.progress.dragging svg { cursor: grabbing; }
 @media (pointer: coarse) {
   .custom-bar { --bar: 5px; }
   .custom-bar .progress { border: 0; pointer-events: none; }
-  .progress svg { display: none; }
 }
 @media (forced-colors: active) {
   .custom-bar { --bar: 0px; scrollbar-width: auto; }

@@ -146,30 +146,23 @@
   // Reading progress bar. Click or drag it to move through the page.
   const bar = document.querySelector('.progress');
   const fill = bar.querySelector('.fill');
-  const marker = bar.querySelector('svg');
-  const markerSize = 34;
   const range = () => Math.max(0, root.scrollHeight - innerHeight);
   let queued = false;
 
   function draw() {
     queued = false;
     const done = range() ? Math.max(0, Math.min(1, scrollY / range())) : 0;
-    const y = done * (innerHeight - markerSize);
-    marker.style.transform = `translateY(${y}px)`;
-    fill.style.transform = `scaleY(${done === 1 ? 1 : done ? (y + markerSize / 2) / innerHeight : 0})`;
+    fill.style.transform = `scaleY(${done})`;
   }
   const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 
-  let grip = markerSize / 2;
   const moveTo = (y) => scrollTo({
-    top: Math.max(0, Math.min(1, (y - grip) / (innerHeight - markerSize))) * range(),
+    top: Math.max(0, Math.min(1, y / innerHeight)) * range(),
     behavior: 'instant',
   });
   bar.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
     e.preventDefault();
-    // Hold the marker where it was grabbed; elsewhere on the bar, jump to the pointer.
-    grip = marker.contains(e.target) ? e.clientY - marker.getBoundingClientRect().top : markerSize / 2;
     bar.setPointerCapture(e.pointerId);
     bar.classList.add('dragging');
     moveTo(e.clientY);
