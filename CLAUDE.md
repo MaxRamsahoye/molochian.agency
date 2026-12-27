@@ -9,5 +9,6 @@
 
 ## The site
 - Plain HTML, CSS and JavaScript with no build step. See `README.md` for what each file does.
+- There are two views (Codex, Labyrinth), each with a light and a dark theme. Check all four after a visual change.
 - `index.html` holds all the content. Both views, Codex and Labyrinth, use the same entries, so check changes in both, at phone and desktop widths.
 - Keep timeline entries in date order. The text is the owner's: do not reword it unless asked.

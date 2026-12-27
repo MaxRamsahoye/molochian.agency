@@ -1,21 +1,36 @@
-/* Codex is the default view. Labyrinth is the same page with
-   html[data-view="labyrinth"]: new colours and type, and the timeline as a spiral. */
+/* Two views, each with a light and a dark theme, set on <html>:
+   data-view="codex" (light by default) or "labyrinth" (dark by default),
+   data-theme="light" or "dark". Colours live here; everything below uses them. */
 :root {
-  color-scheme: light;
-  --bg: #fff; --ink: #000; --soft: #555; --accent: #e60000; --rule: #000;
-  --band: #000; --band-ink: #fff; --band-accent: #ff4d4d;
+  --pad: clamp(20px, 6vw, 88px);
   --display: "Pirata One", Caudex, serif;
   --body: Caudex, Georgia, serif;
   --label: Almarai, Arial, sans-serif;
-  --pad: clamp(20px, 6vw, 88px);
+  /* Codex, light */
+  color-scheme: light;
+  --bg: #fff; --ink: #000; --soft: #555; --accent: #e60000; --rule: #000;
+  --band: #000; --band-ink: #fff; --band-accent: #ff4d4d;
+}
+[data-theme="dark"] {
+  /* Codex, dark */
+  color-scheme: dark;
+  --bg: #0b0a0a; --ink: #f3f0ee; --soft: #b5afac; --accent: #ff4a43; --rule: #5a5452;
+  --band: #a30000; --band-ink: #fff; --band-accent: #ffd0cb;
 }
 [data-view="labyrinth"] {
-  color-scheme: dark;
-  --bg: #3a070b; --ink: #f2e3d0; --soft: #dcc3b0; --accent: #ff7a59; --rule: #a5605a;
-  --band: #f2e3d0; --band-ink: #3a070b; --band-accent: #8f1a12;
   --display: "IM Fell DW Pica", Georgia, serif;
   --body: "IM Fell English", Georgia, serif;
   --label: "IM Fell English", Georgia, serif;
+}
+[data-view="labyrinth"][data-theme="dark"] {
+  --bg: #3a070b; --ink: #f2e3d0; --soft: #dcc3b0; --accent: #ff7a59; --on-accent: #250406; --rule: #a5605a;
+  --band: #f2e3d0; --band-ink: #3a070b; --band-accent: #8f1a12;
+  --disc: #560c11; --shade: #cbb59e;
+}
+[data-view="labyrinth"][data-theme="light"] {
+  --bg: #f2e3d0; --ink: #3a070b; --soft: #6b3a35; --accent: #a3200f; --on-accent: #fff; --rule: #b98d7f;
+  --band: #3a070b; --band-ink: #f2e3d0; --band-accent: #ff9c82;
+  --disc: #dfc3a6; --shade: #6e2226;
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -44,6 +59,11 @@ button { font: inherit; cursor: pointer; }
 .switch button { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--ink); }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .switch button:focus-visible { outline-color: var(--accent); }
+
+.theme { width: 46px; height: 46px; padding: 0; display: grid; place-items: center; border: 1px solid var(--ink); background: none; color: var(--ink); }
+.theme svg { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.theme:focus-visible { outline-color: var(--accent); }
+[data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 
 /* Opening */
 .hero { padding: 8px var(--pad) 56px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; }
@@ -111,14 +131,14 @@ figcaption { margin-top: 8px; font: 14px/1.45 var(--label); color: var(--soft); 
 [data-view="labyrinth"] .maze { display: block; position: sticky; top: 24px; }
 .spiral { position: relative; aspect-ratio: 1; width: min(100%, 92vh); }
 .spiral svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.disc { fill: #560c11; }
-.wall { fill: none; stroke: #f2e3d0; stroke-width: .55; }
-.floor { fill: none; stroke: #3a070b; stroke-width: 8.6; stroke-linecap: round; }
-.thread { fill: none; stroke: #ff7a59; stroke-width: .25; stroke-dasharray: 1 1.2; }
-.bone { fill: #f2e3d0; } .shade { fill: #cbb59e; } .eye { fill: #3a070b; }
-.spiral button { position: absolute; width: 48px; height: 44px; margin: -22px 0 0 -24px; padding: 0; border: 0; border-radius: 22px; color: #f2e3d0; font-size: 17px; background: linear-gradient(transparent 14px, #3a070b 14px 31px, transparent 31px); }
-.spiral button:hover { color: #ff9c82; }
-.spiral button[aria-current="true"] { background: #ff7a59; color: #250406; }
+.disc { fill: var(--disc); }
+.wall { fill: none; stroke: var(--ink); stroke-width: .55; }
+.floor { fill: none; stroke: var(--bg); stroke-width: 8.6; stroke-linecap: round; }
+.thread { fill: none; stroke: var(--accent); stroke-width: .25; stroke-dasharray: 1 1.2; }
+.bone { fill: var(--ink); } .shade { fill: var(--shade); } .eye { fill: var(--bg); }
+.spiral button { position: absolute; width: 48px; height: 44px; margin: -22px 0 0 -24px; padding: 0; border: 0; border-radius: 22px; color: var(--ink); font-size: 17px; background: linear-gradient(transparent 14px, var(--bg) 14px 31px, transparent 31px); }
+.spiral button:hover { color: var(--accent); }
+.spiral button[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
 [data-view="labyrinth"] .entry { display: none; padding: 0; scroll-margin-top: 16px; }
 [data-view="labyrinth"] .entry.current { display: block; }
 [data-view="labyrinth"] .year { font-size: clamp(54px, 6vw, 88px); }
@@ -126,13 +146,13 @@ figcaption { margin-top: 8px; font: 14px/1.45 var(--label); color: var(--soft); 
 [data-view="labyrinth"] .entry h3 { font-size: clamp(27px, 2.5vw, 36px); font-weight: 400; line-height: 1.15; }
 [data-view="labyrinth"] .further { font-size: 18px; }
 [data-view="labyrinth"] .voices { margin-top: 24px; }
-[data-view="labyrinth"] .voices blockquote { order: -1; background: #f2e3d0; color: #3a070b; padding: 22px 26px; }
-[data-view="labyrinth"] .voices blockquote p::before, [data-view="labyrinth"] .voices blockquote p::after { color: #8f1a12; }
-[data-view="labyrinth"] .voices blockquote a { color: #8f1a12; }
+[data-view="labyrinth"] .voices blockquote { order: -1; background: var(--band); color: var(--band-ink); padding: 22px 26px; }
+[data-view="labyrinth"] .voices blockquote p::before, [data-view="labyrinth"] .voices blockquote p::after { color: var(--band-accent); }
+[data-view="labyrinth"] .voices blockquote a { color: var(--band-accent); }
 [data-view="labyrinth"] .labyrinth-only { display: block; }
 [data-view="labyrinth"] .steps { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .steps button { min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); background: none; color: var(--ink); }
-.steps #deeper { background: var(--accent); border-color: var(--accent); color: #250406; }
+.steps #deeper { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .steps button:disabled { opacity: .45; cursor: default; }
 
 /* Art and footer */
@@ -150,9 +170,10 @@ footer a { color: var(--band-ink); font: 15px/44px var(--label); }
   .entry:nth-child(even) .text { order: 0; }
   [data-view="labyrinth"] .maze { position: static; }
   .bar nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 0 12px; }
+  .bar { column-gap: 12px; }
   .bar .switch { margin-left: auto; }
   .hero { gap: 28px; }
   .row { padding-top: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media print { .bar, .switch, .maze, .steps { display: none !important; } .entry { display: block !important; } }
+@media print { :root[data-view][data-theme] { --bg: #fff; --ink: #000; --soft: #444; --band: #fff; --band-ink: #000; --band-accent: #a30000; --accent: #a30000; } .bar, .switch, .maze, .steps { display: none !important; } .entry { display: block !important; } }

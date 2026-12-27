@@ -10,7 +10,11 @@
   const back = document.getElementById('back');
   const deeper = document.getElementById('deeper');
   const narrow = matchMedia('(max-width: 820px)');
+  const themeButton = document.querySelector('.theme');
   let current = 0;
+
+  const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 
   // Space the years evenly along the spiral. These numbers match the drawing in index.html.
   const point = (u) => {
@@ -65,8 +69,15 @@
     if (fromSpiral ? narrow.matches : top < 0) entries[current].scrollIntoView();
   }
 
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+  }
+
   function setView(view) {
     root.dataset.view = view;
+    // Each view remembers its own theme: codex starts light, labyrinth starts dark.
+    setTheme(recall(`theme-${view}`) || (view === 'labyrinth' ? 'dark' : 'light'));
     // The labyrinth opens the page; the codex timeline follows the introduction.
     (view === 'labyrinth' ? hero : interlude).after(timeline);
     document.querySelectorAll('[data-set-view]').forEach((b) =>
@@ -87,21 +98,23 @@
     const inTimeline = timeline.contains(b);
     setView(b.dataset.setView);
     url(inTimeline || isLabyrinth() ? undefined : '');
-    try { localStorage.setItem('view', root.dataset.view); } catch {}
+    remember('view', root.dataset.view);
     (inTimeline ? timeline : document.body).scrollIntoView({ behavior: 'instant' });
     document.querySelector(`.bar [data-set-view="${root.dataset.view}"]`).focus({ preventScroll: true });
   }));
+
+  themeButton.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    remember(`theme-${root.dataset.view}`, root.dataset.theme);
+  });
 
   addEventListener('hashchange', () => {
     if (fromHash() && isLabyrinth()) entries[current].scrollIntoView();
   });
 
-  let saved = null;
-  try { saved = localStorage.getItem('view'); } catch {}
-  const asked = new URLSearchParams(location.search).get('view');
-  const start = (asked || saved) === 'labyrinth' ? 'labyrinth' : 'codex';
+  // The script in the page's <head> has already chosen the view and theme.
   show(0);
   const linked = fromHash();
-  setView(start);
+  setView(root.dataset.view);
   if (linked) entries[current].scrollIntoView({ behavior: 'instant' });
 })();

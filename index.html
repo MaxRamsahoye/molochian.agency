@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-view="codex">
+<html lang="en" data-view="codex" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,16 @@
 <meta property="og:title" content="Molochian">
 <meta property="og:description" content="The (inhuman) history of a memetic entity">
 <meta property="og:type" content="website">
+<script>
+// Set the view and theme before the page is drawn, so the wrong colours never flash.
+(() => {
+  const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const d = document.documentElement.dataset;
+  d.view = (new URLSearchParams(location.search).get('view') || read('view')) === 'labyrinth' ? 'labyrinth' : 'codex';
+  const saved = read('theme-' + d.view);
+  d.theme = saved === 'light' || saved === 'dark' ? saved : d.view === 'labyrinth' ? 'dark' : 'light';
+})();
+</script>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +30,7 @@
 <a class="mark" href="#top" aria-label="Molochian, home">M</a>
 <nav aria-label="Sections"><a href="#introduction">Introduction</a><a href="#definition">Definition</a><a href="#timeline">Timeline</a><a href="#art">Art</a></nav>
 <div class="switch" role="group" aria-label="View"><button type="button" data-set-view="codex" aria-pressed="true">Codex</button><button type="button" data-set-view="labyrinth" aria-pressed="false">Labyrinth</button></div>
+<button type="button" class="theme" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" stroke="none"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
 </header>
 <main id="top">
 <section class="hero">
