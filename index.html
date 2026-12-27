@@ -19,7 +19,7 @@
 })();
 
 // Loading screen: shown until the fonts and cover image are ready.
-// It plays for at least 1.8 seconds, never longer than 4, and a click or key press skips it.
+// It plays for at least 2.6 seconds, never longer than 4, and a click or key press skips it.
 (() => {
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,8 +30,7 @@
     over = true;
     removeEventListener('pointerdown', finish);
     removeEventListener('keydown', finish);
-    root.classList.replace('loading', 'arriving');
-    setTimeout(() => root.classList.remove('arriving'), still ? 0 : 700);
+    root.classList.remove('loading');
   };
   const fonts = async () => {
     const link = document.getElementById('fonts');
@@ -45,7 +44,7 @@
   addEventListener('keydown', finish);
   wait(4000).then(finish);
   addEventListener('DOMContentLoaded', () =>
-    Promise.all([wait(still ? 0 : 1800), Promise.allSettled([fonts(), cover()])]).then(finish));
+    Promise.all([wait(still ? 0 : 2600), Promise.allSettled([fonts(), cover()])]).then(finish));
 })();
 </script>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -56,10 +55,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- The M is the Codex logo (Pirata One) as an outline, so it shows before the font loads. -->
+<!-- The M is the Codex logo (Pirata One) as an outline, so it shows before the font loads.
+     Each path below is one pen stroke, clipped to the letter; the skew gives the slanted edge of a quill nib. -->
 <div class="loader" aria-hidden="true"><svg viewBox="-30 -790 690 840">
-<path class="ink" d="M50 -102V-607Q50 -640 36 -664Q22 -688 1 -688V-710Q8 -711 110 -771Q117 -769 127 -766Q137 -762 154 -746Q170 -730 170 -709Q176 -712 204 -728Q278 -770 296 -770Q313 -770 334 -752Q356 -734 367 -709Q369 -710 408 -730Q486 -770 502 -770Q534 -770 562 -728Q590 -686 590 -651V-148Q590 -93 639 -83V-61L530 0Q508 -9 489 -30Q470 -50 470 -68V-558Q470 -618 450 -642Q431 -665 380 -667V-148Q380 -93 429 -83V-61L320 0Q298 -9 279 -30Q260 -50 260 -68V-558Q260 -621 242 -644Q223 -667 170 -667V-154Q170 -117 178 -101Q186 -85 211 -85V-54L6 32L-10 0Q12 0 32 -26Q50 -51 50 -102Z"/>
-<path class="line" pathLength="1" d="M50 -102V-607Q50 -640 36 -664Q22 -688 1 -688V-710Q8 -711 110 -771Q117 -769 127 -766Q137 -762 154 -746Q170 -730 170 -709Q176 -712 204 -728Q278 -770 296 -770Q313 -770 334 -752Q356 -734 367 -709Q369 -710 408 -730Q486 -770 502 -770Q534 -770 562 -728Q590 -686 590 -651V-148Q590 -93 639 -83V-61L530 0Q508 -9 489 -30Q470 -50 470 -68V-558Q470 -618 450 -642Q431 -665 380 -667V-148Q380 -93 429 -83V-61L320 0Q298 -9 279 -30Q260 -50 260 -68V-558Q260 -621 242 -644Q223 -667 170 -667V-154Q170 -117 178 -101Q186 -85 211 -85V-54L6 32L-10 0Q12 0 32 -26Q50 -51 50 -102Z"/>
+<clipPath id="pen-m"><path d="M50 -102V-607Q50 -640 36 -664Q22 -688 1 -688V-710Q8 -711 110 -771Q117 -769 127 -766Q137 -762 154 -746Q170 -730 170 -709Q176 -712 204 -728Q278 -770 296 -770Q313 -770 334 -752Q356 -734 367 -709Q369 -710 408 -730Q486 -770 502 -770Q534 -770 562 -728Q590 -686 590 -651V-148Q590 -93 639 -83V-61L530 0Q508 -9 489 -30Q470 -50 470 -68V-558Q470 -618 450 -642Q431 -665 380 -667V-148Q380 -93 429 -83V-61L320 0Q298 -9 279 -30Q260 -50 260 -68V-558Q260 -621 242 -644Q223 -667 170 -667V-154Q170 -117 178 -101Q186 -85 211 -85V-54L6 32L-10 0Q12 0 32 -26Q50 -51 50 -102Z"/></clipPath>
+<clipPath id="pen-1"><path d="M-30-800H172V-300H215V50H-30Z"/></clipPath>
+<clipPath id="pen-2"><path d="M165-800H381V-540H445V50H165Z"/></clipPath>
+<clipPath id="pen-3"><path d="M362-800H660V50H362Z"/></clipPath>
+<g clip-path="url(#pen-m)">
+<g clip-path="url(#pen-1)"><g transform="skewY(-29)"><path pathLength="1" stroke-width="130" style="animation-delay:0s;animation-duration:0.18s" d="M-20-690H180"/><path pathLength="1" stroke-width="140" style="animation-delay:0.15s;animation-duration:0.45s" d="M110-720V20"/><path pathLength="1" stroke-width="130" style="animation-delay:0.68s;animation-duration:0.17s" d="M-20 10H220"/></g></g>
+<g clip-path="url(#pen-2)"><g transform="skewY(-29)"><path pathLength="1" stroke-width="130" style="animation-delay:0.95s;animation-duration:0.18s" d="M165-600H340"/><path pathLength="1" stroke-width="230" style="animation-delay:1.09s;animation-duration:0.46s" d="M330-690V190"/></g></g>
+<g clip-path="url(#pen-3)"><g transform="skewY(-29)"><path pathLength="1" stroke-width="130" style="animation-delay:1.65s;animation-duration:0.18s" d="M360-490H540"/><path pathLength="1" stroke-width="230" style="animation-delay:1.79s;animation-duration:0.5s" d="M535-520V300"/></g></g>
+</g>
 </svg></div>
 <a class="skip" href="#timeline">Skip to the timeline</a>
 <header class="bar">

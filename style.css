@@ -48,18 +48,12 @@ button { font: inherit; cursor: pointer; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 9; background: var(--ink); color: var(--bg); padding: 10px 16px; }
 
-/* Loading screen. The script in the page's <head> adds .loading, then .arriving. */
+/* Loading screen: the M written with a quill. The script in the page's <head> adds .loading. */
 .loader { display: none; }
-.loading .loader, .arriving .loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 20; overflow: hidden; background: var(--bg); }
-.loader svg { height: min(46vmin, 340px); width: auto; overflow: visible; }
-.loader .line { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linejoin: round; stroke-dasharray: 1.01; animation: draw 1.2s cubic-bezier(.5, 0, .3, 1) both; }
-.loader .ink { fill: var(--accent); animation: fill .75s .85s cubic-bezier(.5, 0, .2, 1) both; }
-.arriving .loader { pointer-events: none; animation: lift .7s ease-in both; }
-.arriving .loader svg { animation: enter .7s ease-in both; }
-@keyframes draw { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
-@keyframes fill { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
-@keyframes lift { 0%, 35% { opacity: 1; } to { opacity: 0; } }
-@keyframes enter { to { transform: scale(4.5); } }
+.loading .loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 20; background: var(--bg); }
+.loader svg { height: min(46vmin, 340px); width: auto; }
+.loader g path { fill: none; stroke: var(--accent); stroke-dasharray: 1.01; animation: write cubic-bezier(.45, .05, .4, 1) both; }
+@keyframes write { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
 
 /* Header */
 .bar { padding: 16px var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font: 15px var(--label); }
