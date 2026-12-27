@@ -99,7 +99,8 @@ blockquote p::after { content: "\2002❞"; color: var(--accent); font-style: nor
 .voices blockquote { font-style: italic; font-size: 18px; line-height: 1.5; }
 .attribution { margin-top: -12px; font: 15px/1.5 var(--label); color: var(--soft); }
 [data-view="labyrinth"] .attribution { order: -1; font-size: 17px; }
-.voices img { width: auto; max-height: 560px; }
+.voices img { width: auto; max-height: 560px; margin-inline: auto; }
+.voices figcaption { text-align: center; }
 figcaption { margin-top: 8px; font: 14px/1.45 var(--label); color: var(--soft); }
 [data-view="labyrinth"] figcaption { font-size: 16px; }
 
