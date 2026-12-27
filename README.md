@@ -10,6 +10,8 @@ The (inhuman) history of a memetic entity. A static site with no build step.
 
 Link straight to a view or an entry with `?view=labyrinth` and `#howl`, for example `?view=labyrinth#howl`.
 
+After editing `style.css` or `app.js`, also change the `?v=` value on both links in `index.html` (any new value works), so browsers load the new versions straight away.
+
 Keyboard shortcuts: `T` changes the theme, `V` changes the view.
 
 To preview locally, open `index.html` in a browser.
