@@ -1,2 +1,13 @@
 # molochian.agency
 https://maxramsahoye.github.io/Molochian.agency
+
+The (inhuman) history of a memetic entity. A static site with no build step.
+
+- `index.html`: all the content. Each timeline entry is an `<article class="entry">`; add one and it appears in both views.
+- `style.css`: the Codex view (default) and the Labyrinth view.
+- `app.js`: the view switch and the spiral.
+- `images/`: artwork.
+
+Link straight to a view or an entry with `?view=labyrinth` and `#howl`, for example `?view=labyrinth#howl`.
+
+To preview locally, open `index.html` in a browser.
