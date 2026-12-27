@@ -65,7 +65,7 @@ button { font: inherit; cursor: pointer; }
 .bar nav a:hover { text-decoration: underline; }
 .mark { font: 40px/44px var(--display); color: var(--accent); text-decoration: none; }
 .switch { display: inline-flex; border: 1px solid var(--ink); font: 15px var(--label); }
-.switch button { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--ink); }
+.switch button { white-space: nowrap; min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--ink); }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .switch button:focus-visible { outline-color: var(--accent); }
 
@@ -210,5 +210,12 @@ footer a { color: var(--band-ink); font: 15px/44px var(--label); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .loader, .loader * { animation: none !important; }
+}
+/* Very narrow phones: keep the logo, view switch and theme button on one line. */
+@media (max-width: 375px) {
+  .bar { column-gap: 8px; }
+  .bar nav { column-gap: 8px; }
+  [data-view="labyrinth"] .bar nav { font-size: 16px; }
+  .bar .switch button { padding: 0 8px; font-size: 15px; }
 }
 @media print { .loader, .progress { display: none !important; } .custom-bar body { padding: 0; } :root[data-view][data-theme] { --bg: #fff; --ink: #000; --soft: #444; --band: #fff; --band-ink: #000; --band-accent: #a30000; --accent: #a30000; } .hero img, .labyrinth-only img { filter: none !important; mix-blend-mode: normal !important; } .bar, .switch, .maze, .steps { display: none !important; } .entry { display: block !important; } }

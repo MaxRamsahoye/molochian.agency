@@ -4,7 +4,7 @@ https://maxramsahoye.github.io/molochian.agency
 The (inhuman) history of a memetic entity. A static site with no build step.
 
 - `index.html`: all the content. Each timeline entry is an `<article class="entry">`; add one and it appears in both views.
-- `style.css`: the Codex view (default) and the Labyrinth view, each with a light and a dark theme. All colours are at the top.
+- `style.css`: the Codex view (default, labelled "Main view" on the site) and the Labyrinth view ("Alt view"), each with a light and a dark theme. All colours are at the top.
 - `app.js`: the view switch, the theme button, the spiral and the reading progress bar.
 - `images/`: artwork.
 
