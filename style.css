@@ -2,7 +2,6 @@
    data-view="codex" (light by default) or "labyrinth" (dark by default),
    data-theme="light" or "dark". Colours live here; everything below uses them. */
 :root {
-  --shade: #8a8280;
   --pad: clamp(20px, 6vw, 88px);
   --display: "Pirata One", Caudex, serif;
   --body: Caudex, Georgia, serif;
@@ -52,16 +51,13 @@ button { font: inherit; cursor: pointer; }
 /* Loading screen. The script in the page's <head> adds .loading, then .arriving. */
 .loader { display: none; }
 .loading .loader, .arriving .loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 20; overflow: hidden; background: var(--bg); }
-.loader svg { width: min(62vmin, 460px); height: auto; overflow: visible; }
-.loader .ring, .loader .line { fill: none; stroke: var(--ink); stroke-width: .7; stroke-dasharray: 1.01; animation: draw 1.5s cubic-bezier(.5, 0, .3, 1) both; }
-.loader .ring { stroke: var(--accent); stroke-width: .5; }
-.loader .head { animation: rise .7s .85s ease-out both; }
-.loader .eyes { fill: var(--accent); animation: glow .6s 1.05s ease-in-out infinite alternate both; }
+.loader svg { height: min(46vmin, 340px); width: auto; overflow: visible; }
+.loader .line { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linejoin: round; stroke-dasharray: 1.01; animation: draw 1.2s cubic-bezier(.5, 0, .3, 1) both; }
+.loader .ink { fill: var(--accent); animation: fill .75s .85s cubic-bezier(.5, 0, .2, 1) both; }
 .arriving .loader { pointer-events: none; animation: lift .7s ease-in both; }
 .arriving .loader svg { animation: enter .7s ease-in both; }
 @keyframes draw { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
-@keyframes rise { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
-@keyframes glow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fill { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes lift { 0%, 35% { opacity: 1; } to { opacity: 0; } }
 @keyframes enter { to { transform: scale(4.5); } }
 
