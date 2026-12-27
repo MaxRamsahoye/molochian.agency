@@ -10,4 +10,6 @@ The (inhuman) history of a memetic entity. A static site with no build step.
 
 Link straight to a view or an entry with `?view=labyrinth` and `#howl`, for example `?view=labyrinth#howl`.
 
+Keyboard shortcuts: `T` changes the theme, `V` changes the view.
+
 To preview locally, open `index.html` in a browser.

@@ -2,6 +2,7 @@
    data-view="codex" (light by default) or "labyrinth" (dark by default),
    data-theme="light" or "dark". Colours live here; everything below uses them. */
 :root {
+  --shade: #8a8280;
   --pad: clamp(20px, 6vw, 88px);
   --display: "Pirata One", Caudex, serif;
   --body: Caudex, Georgia, serif;
@@ -47,6 +48,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
 button { font: inherit; cursor: pointer; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 9; background: var(--ink); color: var(--bg); padding: 10px 16px; }
+
+/* Loading screen. The script in the page's <head> adds .loading, then .arriving. */
+.loader { display: none; }
+.loading .loader, .arriving .loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 20; overflow: hidden; background: var(--bg); }
+.loader svg { width: min(62vmin, 460px); height: auto; overflow: visible; }
+.loader .ring, .loader .line { fill: none; stroke: var(--ink); stroke-width: .7; stroke-dasharray: 1.01; animation: draw 1.5s cubic-bezier(.5, 0, .3, 1) both; }
+.loader .ring { stroke: var(--accent); stroke-width: .5; }
+.loader .head { animation: rise .7s .85s ease-out both; }
+.loader .eyes { fill: var(--accent); animation: glow .6s 1.05s ease-in-out infinite alternate both; }
+.arriving .loader { pointer-events: none; animation: lift .7s ease-in both; }
+.arriving .loader svg { animation: enter .7s ease-in both; }
+@keyframes draw { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes glow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lift { 0%, 35% { opacity: 1; } to { opacity: 0; } }
+@keyframes enter { to { transform: scale(4.5); } }
 
 /* Header */
 .bar { padding: 16px var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font: 15px var(--label); }
@@ -201,5 +218,8 @@ footer a { color: var(--band-ink); font: 15px/44px var(--label); }
   .hero { gap: 28px; }
   .row { padding-top: 56px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media print { .progress { display: none !important; } .custom-bar body { padding: 0; } :root[data-view][data-theme] { --bg: #fff; --ink: #000; --soft: #444; --band: #fff; --band-ink: #000; --band-accent: #a30000; --accent: #a30000; } .hero img, .labyrinth-only img { filter: none !important; mix-blend-mode: normal !important; } .bar, .switch, .maze, .steps { display: none !important; } .entry { display: block !important; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .loader, .loader * { animation: none !important; }
+}
+@media print { .loader, .progress { display: none !important; } .custom-bar body { padding: 0; } :root[data-view][data-theme] { --bg: #fff; --ink: #000; --soft: #444; --band: #fff; --band-ink: #000; --band-accent: #a30000; --accent: #a30000; } .hero img, .labyrinth-only img { filter: none !important; mix-blend-mode: normal !important; } .bar, .switch, .maze, .steps { display: none !important; } .entry { display: block !important; } }

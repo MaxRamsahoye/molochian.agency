@@ -17,20 +17,56 @@
   const saved = read('theme-' + d.view);
   d.theme = saved === 'light' || saved === 'dark' ? saved : d.view === 'labyrinth' ? 'dark' : 'light';
 })();
+
+// Loading screen: shown until the fonts and cover image are ready.
+// It plays for at least 1.8 seconds, never longer than 4, and a click or key press skips it.
+(() => {
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  let over = false;
+  const finish = () => {
+    if (over) return;
+    over = true;
+    removeEventListener('pointerdown', finish);
+    removeEventListener('keydown', finish);
+    root.classList.replace('loading', 'arriving');
+    setTimeout(() => root.classList.remove('arriving'), still ? 0 : 700);
+  };
+  const fonts = async () => {
+    const link = document.getElementById('fonts');
+    if (link.media !== 'all') await new Promise((done) => { link.addEventListener('load', done); link.addEventListener('error', done); });
+    const names = root.dataset.view === 'labyrinth' ? ['IM Fell DW Pica', 'IM Fell English'] : ['Pirata One', 'Caudex', 'Almarai'];
+    await Promise.all(names.map((name) => document.fonts.load(`1em "${name}"`)));
+  };
+  const cover = () => root.dataset.view === 'codex' && document.querySelector('.hero img').decode();
+  root.classList.add('loading');
+  addEventListener('pointerdown', finish);
+  addEventListener('keydown', finish);
+  wait(4000).then(finish);
+  addEventListener('DOMContentLoaded', () =>
+    Promise.all([wait(still ? 0 : 1800), Promise.allSettled([fonts(), cover()])]).then(finish));
+})();
 </script>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap">
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" media="print" onload="this.media='all'" onerror="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="loader" aria-hidden="true"><svg viewBox="-3 -3 106 106">
+<circle class="ring" cx="50" cy="50" r="51.5" pathLength="1"/>
+<path class="line" pathLength="1" d="M50.0 -1.3L54.5 -0.9L58.9 -0.1L63.3 1.1L67.5 2.6L71.5 4.5L75.4 6.7L79.0 9.3L82.3 12.2L85.4 15.3L88.2 18.7L90.6 22.3L92.7 26.1L94.5 30.0L95.9 34.1L97.0 38.2L97.6 42.5L97.9 46.7L97.8 50.9L97.4 55.1L96.6 59.3L95.4 63.3L93.8 67.2L92.0 70.9L89.8 74.4L87.4 77.7L84.6 80.8L81.6 83.6L78.4 86.1L75.0 88.3L71.5 90.2L67.8 91.7L64.0 93.0L60.1 93.8L56.1 94.4L52.2 94.6L48.3 94.4L44.4 93.9L40.6 93.0L36.9 91.8L33.3 90.3L29.9 88.5L26.7 86.4L23.7 84.1L20.9 81.5L18.4 78.7L16.1 75.7L14.1 72.5L12.5 69.1L11.1 65.7L10.1 62.1L9.3 58.5L8.9 54.9L8.8 51.2L9.1 47.6L9.6 44.0L10.5 40.5L11.7 37.1L13.1 33.9L14.9 30.8L16.9 27.9L19.1 25.1L21.6 22.7L24.2 20.4L27.0 18.4L30.0 16.6L33.1 15.2L36.3 14.0L39.6 13.1L42.9 12.5L46.3 12.2L49.6 12.3L52.9 12.6L56.2 13.2L59.4 14.0L62.5 15.2L65.4 16.6L68.2 18.2L70.8 20.1L73.3 22.2L75.5 24.5L77.5 27.0L79.2 29.6L80.8 32.4L82.0 35.2L83.0 38.2L83.8 41.2L84.2 44.2L84.4 47.3L84.3 50.3L84.0 53.3L83.3 56.3L82.5 59.2L81.4 61.9L80.0 64.6L78.4 67.1L76.7 69.4L74.7 71.5L72.6 73.5L70.3 75.3L67.9 76.8L65.4 78.1L62.8 79.2L60.1 80.0L57.3 80.6L54.6 80.9L51.8 81.0L49.1 80.9L46.4 80.5L43.8 79.9L41.2 79.0L38.7 77.9L36.4 76.7L34.2 75.2L32.2 73.6L30.3 71.8L28.6 69.8L27.1 67.7L25.8 65.5L24.7 63.2L23.8 60.9L23.1 58.5L22.6 56.0L22.4 53.5L22.4 51.1L22.6 48.7L23.0 46.3L23.6 43.9L24.4 41.7L25.4 39.5L26.6 37.5L28.0 35.6L29.5 33.8L31.1 32.2L32.9 30.8L34.8 29.5L36.8 28.4L38.8 27.5L40.9 26.7L43.0 26.2L45.2 25.9L47.4 25.7L49.5 25.8L51.6 26.0L53.7 26.5L55.7 27.1L57.7 27.8L59.5 28.8L61.3 29.9L62.9 31.1L64.4 32.5L65.7 33.9L67.0 35.5L68.0 37.2L68.9 38.9L69.6 40.7L70.2 42.5L70.6 44.4L70.8 46.3L70.9 48.1L70.8 50.0"/>
+<g transform="translate(50 51) scale(1.7)"><g class="head"><path class="bone" d="M-3.4-2.6C-7-2.4-8-5-7-7.6-6-5.4-4.6-5-2.6-5H2.6C4.6-5 6-5.4 7-7.6 8-5 7-2.4 3.4-2.6L2.6 2.2 1.7 5.4H-1.7L-2.6 2.2Z"/><path class="shade" d="M0-5H2.6C4.6-5 6-5.4 7-7.6 8-5 7-2.4 3.4-2.6L2.6 2.2 1.7 5.4H0Z"/><path class="eyes" d="M-2.5-1.6-.9-.7-1.2.1-2.3-.4ZM2.5-1.6.9-.7 1.2.1 2.3-.4Z"/></g></g>
+</svg></div>
 <a class="skip" href="#timeline">Skip to the timeline</a>
 <header class="bar">
 <a class="mark" href="#top" aria-label="Molochian, home">M</a>
 <nav aria-label="Sections"><a href="#introduction">Introduction</a><a href="#definition">Definition</a><a href="#timeline">Timeline</a><a href="#art">Art</a></nav>
-<div class="switch" role="group" aria-label="View"><button type="button" data-set-view="codex" aria-pressed="true">Codex</button><button type="button" data-set-view="labyrinth" aria-pressed="false">Labyrinth</button></div>
-<button type="button" class="theme" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" stroke="none"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+<div class="switch" role="group" aria-label="View" title="Change view (V)"><button type="button" data-set-view="codex" aria-pressed="true">Codex</button><button type="button" data-set-view="labyrinth" aria-pressed="false">Labyrinth</button></div>
+<button type="button" class="theme" title="Change theme (T)" aria-keyshortcuts="T" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" stroke="none"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
 </header>
 <main id="top">
 <section class="hero">
@@ -101,7 +137,7 @@
 </section>
 
 <section id="timeline">
-<div class="timeline-head"><h2>Timeline</h2><div class="switch" role="group" aria-label="View"><button type="button" data-set-view="codex" aria-pressed="true">Codex</button><button type="button" data-set-view="labyrinth" aria-pressed="false">Labyrinth</button></div></div>
+<div class="timeline-head"><h2>Timeline</h2><div class="switch" role="group" aria-label="View" title="Change view (V)"><button type="button" data-set-view="codex" aria-pressed="true">Codex</button><button type="button" data-set-view="labyrinth" aria-pressed="false">Labyrinth</button></div></div>
 <div class="stage">
 <div class="maze">
 <div class="spiral">

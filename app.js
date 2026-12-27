@@ -103,9 +103,34 @@
     document.querySelector(`.bar [data-set-view="${root.dataset.view}"]`).focus({ preventScroll: true });
   }));
 
-  themeButton.addEventListener('click', () => {
+  function toggleTheme() {
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
     remember(`theme-${root.dataset.view}`, root.dataset.theme);
+  }
+  themeButton.addEventListener('click', toggleTheme);
+
+  // Change view without losing the reader's place: same section, or same timeline entry.
+  function toggleView() {
+    const line = innerHeight / 3;
+    const here = (el) => { const r = el.getBoundingClientRect(); return r.height && r.top <= line && r.bottom > line; };
+    let place = (scrollY > 40 && [...document.querySelectorAll('main > section')].find(here)) || hero;
+    if (place === timeline) {
+      const i = isLabyrinth() ? current : entries.findIndex(here);
+      if (i >= 0) { show(i); place = entries[i]; }
+    }
+    setView(isLabyrinth() ? 'codex' : 'labyrinth');
+    remember('view', root.dataset.view);
+    url(place.matches('.entry') ? place.id : '');
+    if (place === hero) scrollTo({ top: 0, behavior: 'instant' });
+    else place.scrollIntoView({ behavior: 'instant' });
+  }
+
+  // Keyboard shortcuts: T changes the theme, V changes the view.
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const key = e.key.toLowerCase();
+    if (key === 't') toggleTheme();
+    if (key === 'v') toggleView();
   });
 
   addEventListener('hashchange', () => {
