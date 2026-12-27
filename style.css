@@ -77,6 +77,11 @@ h1 { font-size: clamp(76px, 13vw, 196px); line-height: .86; }
 [data-view="labyrinth"] .tagline { margin-top: 4px; font-weight: 400; }
 [data-view="labyrinth"] .byline { margin-top: 2px; font-size: 18px; }
 
+/* The cover engraving takes on the page's background: its white paper drops away
+   in light themes, and it is inverted to pale lines in dark ones. */
+.hero img, .labyrinth-only img { filter: grayscale(1) brightness(1.08); mix-blend-mode: multiply; }
+[data-theme="dark"] .hero img, [data-theme="dark"] .labyrinth-only img { filter: grayscale(1) brightness(1.08) invert(1); mix-blend-mode: screen; }
+
 /* Full-width quotations */
 .band { background: var(--band); color: var(--band-ink); padding: 64px var(--pad); text-align: center; }
 .band blockquote { max-width: 960px; margin: 0 auto; font-size: 21px; line-height: 1.5; font-style: italic; }
@@ -176,4 +181,4 @@ footer a { color: var(--band-ink); font: 15px/44px var(--label); }
   .row { padding-top: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media print { :root[data-view][data-theme] { --bg: #fff; --ink: #000; --soft: #444; --band: #fff; --band-ink: #000; --band-accent: #a30000; --accent: #a30000; } .bar, .switch, .maze, .steps { display: none !important; } .entry { display: block !important; } }
+@media print { :root[data-view][data-theme] { --bg: #fff; --ink: #000; --soft: #444; --band: #fff; --band-ink: #000; --band-accent: #a30000; --accent: #a30000; } .hero img, .labyrinth-only img { filter: none !important; mix-blend-mode: normal !important; } .bar, .switch, .maze, .steps { display: none !important; } .entry { display: block !important; } }
