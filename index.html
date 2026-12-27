@@ -20,17 +20,25 @@
 
 // Loading screen: shown until the fonts and cover image are ready.
 // It plays for at least 2.6 seconds, never longer than 4, and a click or key press skips it.
+// It then fades out onto the top of the page, except for a link to a particular section
+// or entry, or when someone comes back with the browser's back button.
 (() => {
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const arrival = performance.getEntriesByType('navigation')[0]?.type;
+  const toTop = arrival === 'reload' || (arrival !== 'back_forward' && !location.hash);
+  if (toTop) history.scrollRestoration = 'manual';
   let over = false;
   const finish = () => {
     if (over) return;
     over = true;
     removeEventListener('pointerdown', finish);
     removeEventListener('keydown', finish);
-    root.classList.remove('loading');
+    if (toTop) scrollTo({ top: 0, behavior: 'instant' });
+    history.scrollRestoration = 'auto';
+    root.classList.replace('loading', 'arriving');
+    setTimeout(() => root.classList.remove('arriving'), still ? 0 : 1000);
   };
   const fonts = async () => {
     const link = document.getElementById('fonts');
@@ -52,7 +60,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" media="print" onload="this.media='all'" onerror="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=39d641bb">
+<link rel="stylesheet" href="style.css?v=37a9460d">
 </head>
 <body>
 <!-- The M is the Codex logo (Pirata One) as an outline, so it shows before the font loads.
@@ -461,6 +469,6 @@ Till good Josiah drove them thence to Hell.</p></blockquote>
 </main>
 <footer><span class="mark">Molochian</span><a href="#top">Home</a></footer>
 <div class="progress" aria-hidden="true"><div class="fill"></div></div>
-<script src="app.js?v=39d641bb"></script>
+<script src="app.js?v=37a9460d"></script>
 </body>
 </html>
