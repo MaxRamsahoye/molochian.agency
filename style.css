@@ -127,6 +127,7 @@ figcaption { margin-top: 8px; font: 14px/1.45 var(--label); color: var(--soft); 
 [data-view="labyrinth"] .voices { margin-top: 24px; }
 [data-view="labyrinth"] .voices blockquote { order: -1; background: #f2e3d0; color: #3a070b; padding: 22px 26px; }
 [data-view="labyrinth"] .voices blockquote p::before, [data-view="labyrinth"] .voices blockquote p::after { color: #8f1a12; }
+[data-view="labyrinth"] .voices blockquote a { color: #8f1a12; }
 [data-view="labyrinth"] .labyrinth-only { display: block; }
 [data-view="labyrinth"] .steps { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .steps button { min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); background: none; color: var(--ink); }
