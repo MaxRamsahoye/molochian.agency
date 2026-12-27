@@ -1,5 +1,5 @@
 # molochian.agency
-https://maxramsahoye.github.io/Molochian.agency
+https://maxramsahoye.github.io/molochian.agency
 
 The (inhuman) history of a memetic entity. A static site with no build step.
 
