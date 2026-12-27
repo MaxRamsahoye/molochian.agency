@@ -51,7 +51,7 @@ button { font: inherit; cursor: pointer; }
 /* Loading screen: the M written with a quill. The script in the page's <head> adds .loading, then .arriving. */
 .loader { display: none; }
 .loading .loader, .arriving .loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 20; background: var(--bg); }
-.loader svg { height: min(46vmin, 340px); width: auto; }
+.loader svg { height: min(24vmin, 170px); width: auto; }
 .loader g path { fill: none; stroke: var(--accent); stroke-dasharray: 1.01; animation: write cubic-bezier(.45, .05, .4, 1) both; }
 .arriving .loader { pointer-events: none; animation: fade 1s ease-in-out both; }
 @keyframes fade { to { opacity: 0; } }
