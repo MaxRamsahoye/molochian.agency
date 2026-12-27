@@ -65,6 +65,27 @@ button { font: inherit; cursor: pointer; }
 .theme:focus-visible { outline-color: var(--accent); }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 
+/* Reading progress, in place of the browser's scroll bar.
+   app.js adds .custom-bar, so without JavaScript the normal bar stays. */
+.progress { display: none; }
+.custom-bar { --bar: 14px; scrollbar-width: none; }
+.custom-bar::-webkit-scrollbar { display: none; }
+.custom-bar body { padding-right: var(--bar); }
+.custom-bar .progress { display: block; position: fixed; z-index: 5; top: 0; right: 0; bottom: 0; width: var(--bar); background: var(--bg); border-left: 1px solid var(--rule); cursor: pointer; touch-action: none; user-select: none; }
+.progress .fill { position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: top; }
+.progress svg { position: absolute; top: 0; right: 0; width: 34px; height: 34px; fill: var(--accent); stroke: var(--bg); stroke-width: 1.4; paint-order: stroke; cursor: grab; }
+.progress.dragging svg { cursor: grabbing; }
+@media (pointer: coarse) {
+  .custom-bar { --bar: 5px; }
+  .custom-bar .progress { border: 0; pointer-events: none; }
+  .progress svg { display: none; }
+}
+@media (forced-colors: active) {
+  .custom-bar { --bar: 0px; scrollbar-width: auto; }
+  .custom-bar::-webkit-scrollbar { display: block; }
+  .custom-bar .progress { display: none; }
+}
+
 /* Opening */
 .hero { padding: 8px var(--pad) 56px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; }
 h1 { font-size: clamp(76px, 13vw, 196px); line-height: .86; }
@@ -181,4 +202,4 @@ footer a { color: var(--band-ink); font: 15px/44px var(--label); }
   .row { padding-top: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media print { :root[data-view][data-theme] { --bg: #fff; --ink: #000; --soft: #444; --band: #fff; --band-ink: #000; --band-accent: #a30000; --accent: #a30000; } .hero img, .labyrinth-only img { filter: none !important; mix-blend-mode: normal !important; } .bar, .switch, .maze, .steps { display: none !important; } .entry { display: block !important; } }
+@media print { .progress { display: none !important; } .custom-bar body { padding: 0; } :root[data-view][data-theme] { --bg: #fff; --ink: #000; --soft: #444; --band: #fff; --band-ink: #000; --band-accent: #a30000; --accent: #a30000; } .hero img, .labyrinth-only img { filter: none !important; mix-blend-mode: normal !important; } .bar, .switch, .maze, .steps { display: none !important; } .entry { display: block !important; } }
