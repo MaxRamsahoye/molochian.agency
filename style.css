@@ -88,14 +88,14 @@ blockquote p::after { content: "\2002❞"; color: var(--accent); font-style: nor
 .timeline-head { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 #timeline h2 { font-size: clamp(48px, 6vw, 84px); line-height: 1; }
 .maze, .steps, .labyrinth-only { display: none; }
-.entry { border-top: 1px solid var(--rule); padding: 36px 0 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; align-items: start; scroll-margin-top: 8px; }
+.entry { padding: 40px 0 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; align-items: start; scroll-margin-top: 8px; }
 .entry:nth-child(even) .text { order: 2; }
 .year { font: 64px/1 var(--display); color: var(--accent); }
 .source { margin-top: 8px; font: 15px/1.5 var(--label); }
 .entry h3 { margin: 14px 0 10px; font-size: 25px; line-height: 1.25; }
 .text p + p:not(.source) { margin-top: 14px; }
 .further { font: 15px/1.5 var(--label); }
-.voices { display: grid; gap: 22px; }
+.voices { display: grid; gap: 22px; align-self: center; }
 .voices blockquote { font-style: italic; font-size: 18px; line-height: 1.5; }
 .attribution { margin-top: -12px; font: 15px/1.5 var(--label); color: var(--soft); }
 [data-view="labyrinth"] .attribution { order: -1; font-size: 17px; }
@@ -118,7 +118,7 @@ figcaption { margin-top: 8px; font: 14px/1.45 var(--label); color: var(--soft); 
 .spiral button { position: absolute; width: 48px; height: 44px; margin: -22px 0 0 -24px; padding: 0; border: 0; border-radius: 22px; color: #f2e3d0; font-size: 17px; background: linear-gradient(transparent 14px, #3a070b 14px 31px, transparent 31px); }
 .spiral button:hover { color: #ff9c82; }
 .spiral button[aria-current="true"] { background: #ff7a59; color: #250406; }
-[data-view="labyrinth"] .entry { display: none; border: 0; padding: 0; scroll-margin-top: 16px; }
+[data-view="labyrinth"] .entry { display: none; padding: 0; scroll-margin-top: 16px; }
 [data-view="labyrinth"] .entry.current { display: block; }
 [data-view="labyrinth"] .year { font-size: clamp(54px, 6vw, 88px); }
 [data-view="labyrinth"] .source { font-size: 20px; }
