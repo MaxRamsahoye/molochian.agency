@@ -1,6 +1,6 @@
 /* Two views, each with a light and a dark theme, set on <html>:
-   data-view="codex" (light by default) or "labyrinth" (dark by default),
-   data-theme="light" or "dark". Colours live here; everything below uses them. */
+   data-view="codex" (the default) or "labyrinth",
+   data-theme="dark" (the default) or "light". Colours live here; everything below uses them. */
 :root {
   --pad: clamp(20px, 6vw, 88px);
   --display: "Pirata One", Caudex, serif;

@@ -76,8 +76,8 @@
 
   function setView(view) {
     root.dataset.view = view;
-    // Each view remembers its own theme: codex starts light, labyrinth starts dark.
-    setTheme(recall(`theme-${view}`) || (view === 'labyrinth' ? 'dark' : 'light'));
+    // Each view remembers its own theme; both start dark.
+    setTheme(recall(`theme-${view}`) || 'dark');
     // The labyrinth opens the page; the codex timeline follows the introduction.
     (view === 'labyrinth' ? hero : interlude).after(timeline);
     document.querySelectorAll('[data-set-view]').forEach((b) =>

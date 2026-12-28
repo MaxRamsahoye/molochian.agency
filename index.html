@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-view="codex" data-theme="light">
+<html lang="en" data-view="codex" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
   const d = document.documentElement.dataset;
   d.view = (new URLSearchParams(location.search).get('view') || read('view')) === 'labyrinth' ? 'labyrinth' : 'codex';
   const saved = read('theme-' + d.view);
-  d.theme = saved === 'light' || saved === 'dark' ? saved : d.view === 'labyrinth' ? 'dark' : 'light';
+  d.theme = saved === 'light' ? 'light' : 'dark';
 })();
 
 // Loading screen: shown until the fonts and cover image are ready.
@@ -62,7 +62,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" media="print" onload="this.media='all'" onerror="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=5fef68e6">
+<link rel="stylesheet" href="style.css?v=ea00a7dd">
 </head>
 <body>
 <!-- The M is the Codex logo (Pirata One) as an outline, so it shows before the font loads.
@@ -83,7 +83,7 @@
 <a class="mark" href="#top" aria-label="Molochian, home">M</a>
 <nav aria-label="Sections"><a href="#introduction">Introduction</a><a href="#definition">Definition</a><a href="#timeline">Timeline</a><a href="#art">Art</a></nav>
 <div class="switch" role="group" aria-label="View" title="Change view (V)"><button type="button" data-set-view="codex" aria-pressed="true">Main view</button><button type="button" data-set-view="labyrinth" aria-pressed="false">Alt view</button></div>
-<button type="button" class="theme" title="Change theme (T)" aria-keyshortcuts="T" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" stroke="none"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+<button type="button" class="theme" title="Change theme (T)" aria-keyshortcuts="T" aria-label="Switch to light theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" stroke="none"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
 </header>
 <main id="top">
 <section class="hero">
@@ -470,6 +470,6 @@ Till good Josiah drove them thence to Hell.</p></blockquote>
 </main>
 <footer><span class="mark">Molochian</span><a href="#top">Home</a></footer>
 <div class="progress" aria-hidden="true"><div class="fill"></div></div>
-<script src="app.js?v=5fef68e6"></script>
+<script src="app.js?v=ea00a7dd"></script>
 </body>
 </html>
