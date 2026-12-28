@@ -95,12 +95,10 @@
 
   document.querySelectorAll('[data-set-view]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.setView === root.dataset.view) return;
-    const inTimeline = timeline.contains(b);
     setView(b.dataset.setView);
-    url(inTimeline || isLabyrinth() ? undefined : '');
+    url(isLabyrinth() ? undefined : '');
     remember('view', root.dataset.view);
-    (inTimeline ? timeline : document.body).scrollIntoView({ behavior: 'instant' });
-    document.querySelector(`.bar [data-set-view="${root.dataset.view}"]`).focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: 'instant' });
   }));
 
   function toggleTheme() {
