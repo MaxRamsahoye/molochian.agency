@@ -40,7 +40,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(-
 h1, h2, h3, p, ul, figure, blockquote { margin: 0; }
 h1, h2 { font-family: var(--display); font-weight: 400; color: var(--accent); }
 ul { padding: 0; list-style: none; }
-img { display: block; max-width: 100%; height: auto; }
+img { display: block; max-width: 100%; height: auto; border-radius: 14px; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
