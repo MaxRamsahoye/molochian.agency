@@ -14,7 +14,7 @@
 [data-theme="dark"] {
   /* Codex, dark */
   color-scheme: dark;
-  --bg: #0b0a0a; --ink: #f3f0ee; --soft: #b5afac; --accent: #ff4a43; --rule: #5a5452;
+  --bg: #0b0a0a; --ink: #fff; --soft: #b5afac; --accent: #ff4a43; --rule: #5a5452;
   --band: #a30000; --band-ink: #fff; --band-accent: #ffd0cb;
 }
 [data-view="labyrinth"] {
@@ -35,8 +35,8 @@
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); overflow-x: clip; }
-[data-view="labyrinth"] body { font-size: 18px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.6 var(--body); overflow-x: clip; }
+[data-view="labyrinth"] body { font-size: 20px; }
 h1, h2, h3, p, ul, figure, blockquote { margin: 0; }
 h1, h2 { font-family: var(--display); font-weight: 400; color: var(--accent); }
 ul { padding: 0; list-style: none; }
@@ -138,8 +138,8 @@ h1 a { color: inherit; text-decoration: none; }
 
 /* Full-width quotations */
 .band { background: var(--band); color: var(--band-ink); padding: 64px var(--pad); text-align: center; }
-.band blockquote { max-width: 960px; margin: 0 auto; font-size: 21px; line-height: 1.5; font-style: italic; }
-#epigraph blockquote { max-width: 760px; font-size: clamp(18px, 1.5vw, 22px); }
+.band blockquote { max-width: 960px; margin: 0 auto; font-size: 22px; line-height: 1.5; font-style: italic; }
+#epigraph blockquote { max-width: 760px; font-size: clamp(19px, 1.55vw, 23px); }
 .band blockquote + .cite { margin-top: 18px; }
 .cite + blockquote { margin-top: 52px; }
 .cite, .cite a { color: var(--band-accent); }
@@ -152,13 +152,13 @@ blockquote p::after { content: "\2002❞"; color: var(--accent); font-style: nor
 .row > div { max-width: 940px; }
 .row h2 { font-size: 34px; line-height: 1.1; }
 .row p + p { margin-top: 18px; }
-.large { font-size: 18px; line-height: 1.55; }
+.large { font-size: 20px; line-height: 1.55; }
 .reading { margin-top: 10px; }
 .reading a { display: block; padding: 8px 0; }
 .term { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
-.senses li { padding: 14px 0; border-top: 1px solid var(--rule); font-size: 20px; line-height: 1.45; }
+.senses li { padding: 14px 0; border-top: 1px solid var(--rule); font-size: 21px; line-height: 1.45; }
 .cluster { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px 32px; }
-.cluster h3 { margin-bottom: 8px; font-size: 19px; font-style: italic; color: var(--accent); }
+.cluster h3 { margin-bottom: 8px; font-size: 21px; font-style: italic; color: var(--accent); }
 .cluster li { margin-bottom: 5px; line-height: 1.4; }
 #interlude { margin-top: 80px; }
 
@@ -175,17 +175,17 @@ blockquote p::after { content: "\2002❞"; color: var(--accent); font-style: nor
   [data-view="codex"] .entry:nth-child(even) .text { text-align: right; }
 }
 .year { font: 64px/1 var(--display); color: var(--accent); }
-.source { margin-top: 8px; font: 15px/1.5 var(--label); }
+.source { margin-top: 8px; font: 16px/1.5 var(--label); }
 .entry h3 { margin: 14px 0 10px; font-size: 25px; line-height: 1.25; }
 .text p + p:not(.source) { margin-top: 14px; }
-.further { font: 15px/1.5 var(--label); }
+.further { font: 16px/1.5 var(--label); }
 .voices { display: grid; gap: 22px; align-self: center; }
-.voices blockquote { font-style: italic; font-size: 18px; line-height: 1.5; }
-.attribution { margin-top: -12px; font: 15px/1.5 var(--label); color: var(--soft); }
+.voices blockquote { font-style: italic; font-size: 20px; line-height: 1.5; }
+.attribution { margin-top: -12px; font: 16px/1.5 var(--label); color: var(--soft); }
 [data-view="labyrinth"] .attribution { order: -1; font-size: 17px; }
 .voices img { width: auto; max-height: 560px; margin-inline: auto; }
 .voices figcaption { text-align: center; }
-figcaption { margin-top: 8px; font: 14px/1.45 var(--label); color: var(--soft); }
+figcaption { margin-top: 8px; font: 15px/1.45 var(--label); color: var(--soft); }
 [data-view="labyrinth"] figcaption { font-size: 16px; }
 
 /* Timeline as a labyrinth */
@@ -208,7 +208,7 @@ figcaption { margin-top: 8px; font: 14px/1.45 var(--label); color: var(--soft); 
 [data-view="labyrinth"] .year { font-size: clamp(54px, 6vw, 88px); }
 [data-view="labyrinth"] .source { font-size: 20px; }
 [data-view="labyrinth"] .entry h3 { font-size: clamp(27px, 2.5vw, 36px); font-weight: 400; line-height: 1.15; }
-[data-view="labyrinth"] .further { font-size: 18px; }
+[data-view="labyrinth"] .further { font-size: 20px; }
 [data-view="labyrinth"] .voices { margin-top: 24px; }
 [data-view="labyrinth"] .voices blockquote { order: -1; background: var(--band); color: var(--band-ink); padding: 22px 26px; border-radius: 14px; }
 [data-view="labyrinth"] .voices blockquote p::before, [data-view="labyrinth"] .voices blockquote p::after { color: var(--band-accent); }
@@ -230,6 +230,8 @@ footer .mark { color: var(--band-accent); }
 footer a { color: var(--band-ink); font: 15px/44px var(--label); }
 
 @media (max-width: 820px) {
+  body { font-size: 18px; }
+  [data-view="labyrinth"] body, .large, .voices blockquote { font-size: 19px; }
   .hero, .row, .entry, [data-view="labyrinth"] .stage { grid-template-columns: minmax(0, 1fr); }
   .entry:nth-child(even) .text { order: 0; }
   [data-view="labyrinth"] .maze { position: static; }
