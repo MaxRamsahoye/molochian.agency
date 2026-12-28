@@ -114,7 +114,6 @@
       if (i >= 0) { show(i); place = entries[i]; }
     }
     setView(isLabyrinth() ? 'codex' : 'labyrinth');
-    remember('view', root.dataset.view);
     url(place.matches('.entry') ? place.id : '');
     if (place === hero) scrollTo({ top: 0, behavior: 'instant' });
     else place.scrollIntoView({ behavior: 'instant' });

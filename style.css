@@ -65,6 +65,7 @@ button { font: inherit; cursor: pointer; }
 .bar nav a:hover { text-decoration: underline; }
 .mark { font: 40px/44px var(--display); color: var(--accent); text-decoration: none; }
 .switch { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; font: 15px var(--label); }
+.switch[hidden] { display: none; }
 .switch button { white-space: nowrap; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--ink); }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .switch button:focus-visible { outline-color: var(--accent); }
@@ -148,7 +149,11 @@ blockquote p::after { content: "\2002❞"; color: var(--accent); font-style: nor
 .maze, .steps, .labyrinth-only { display: none; }
 .entry { padding: 40px 0 clamp(88px, 10vw, 136px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; align-items: start; scroll-margin-top: 8px; }
 .entry:nth-child(even) .text { order: 2; }
-@media (min-width: 821px) { [data-view="codex"] .entry:nth-child(even) .text { text-align: right; } }
+@media (min-width: 821px) {
+  /* Narrow columns held to the outer edges, with open space between them. */
+  [data-view="codex"] .entry { grid-template-columns: repeat(2, min(50% - 24px, clamp(320px, 39%, 600px))); column-gap: 0; justify-content: space-between; }
+  [data-view="codex"] .entry:nth-child(even) .text { text-align: right; }
+}
 .year { font: 64px/1 var(--display); color: var(--accent); }
 .source { margin-top: 8px; font: 15px/1.5 var(--label); }
 .entry h3 { margin: 14px 0 10px; font-size: 25px; line-height: 1.25; }
@@ -210,7 +215,7 @@ footer a { color: var(--band-ink); font: 15px/44px var(--label); }
   [data-view="labyrinth"] .maze { position: static; }
   .bar nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 0 12px; }
   .bar { column-gap: 12px; }
-  .bar .switch { margin-left: auto; }
+  .bar .switch, .bar .switch[hidden] + .theme { margin-left: auto; }
   [data-view="codex"] { --head: 126px; }
   .hero { gap: 28px; }
   [data-view="codex"] .hero > div { padding-left: 0; }

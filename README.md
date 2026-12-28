@@ -12,6 +12,6 @@ Link straight to a view or an entry with `?view=labyrinth` and `#howl`, for exam
 
 After editing `style.css` or `app.js`, also change the `?v=` value on both links in `index.html` (any new value works), so browsers load the new versions straight away.
 
-Keyboard shortcuts: `T` changes the theme, `V` changes the view.
+Keyboard shortcuts: `T` changes the theme, `V` changes the view. The view switch in the header is hidden for now, so `V` or a link ending in `?view=labyrinth` opens the alt view.
 
 To preview locally, open `index.html` in a browser.
