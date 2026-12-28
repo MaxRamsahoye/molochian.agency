@@ -94,11 +94,7 @@
   deeper.addEventListener('click', () => go(current + 1));
 
   document.querySelectorAll('[data-set-view]').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.setView === root.dataset.view) return;
-    setView(b.dataset.setView);
-    url(isLabyrinth() ? undefined : '');
-    remember('view', root.dataset.view);
-    scrollTo({ top: 0, behavior: 'instant' });
+    if (b.dataset.setView !== root.dataset.view) toggleView();
   }));
 
   function toggleTheme() {
@@ -112,7 +108,8 @@
     const line = innerHeight / 3;
     const here = (el) => { const r = el.getBoundingClientRect(); return r.height && r.top <= line && r.bottom > line; };
     let place = (scrollY > 40 && [...document.querySelectorAll('main > section')].find(here)) || hero;
-    if (place === timeline) {
+    // At the top of the alt view, an entry opened in the labyrinth counts as the reader's place.
+    if (place === timeline || (place === hero && isLabyrinth() && current > 0)) {
       const i = isLabyrinth() ? current : entries.findIndex(here);
       if (i >= 0) { show(i); place = entries[i]; }
     }
