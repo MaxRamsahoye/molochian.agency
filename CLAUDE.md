@@ -12,4 +12,5 @@
 - There are two views (Codex, Labyrinth), each with a light and a dark theme. Check all four after a visual change.
 - `index.html` holds all the content. Both views, Codex and Labyrinth, use the same entries, so check changes in both, at phone and desktop widths.
 - Browsers keep saved copies of `style.css` and `app.js`. Whenever either changes, change the `?v=` value on both links in `index.html` (`cat style.css app.js | sha1sum | cut -c1-8`), or visitors get the new page with old files and things break.
+- Main view timeline, standard rule: text in the left column is left-aligned, text in the right column is right-aligned (quotes, sources and captions included). On phones there is one left-aligned column, with captions centred under their images.
 - Keep timeline entries in date order. The text is the owner's: do not reword it unless asked.

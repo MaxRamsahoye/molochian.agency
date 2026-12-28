@@ -172,7 +172,12 @@ blockquote p::after { content: "\2002❞"; color: var(--accent); font-style: nor
   /* The timeline sits in from the page edges; the inset sets how wide its two columns are. */
   [data-view="codex"] #timeline { padding-inline: calc(var(--pad) + clamp(24px, 2.7vw, 39px) + max(0px, (100vw - 1440px) * .11)); }
   [data-view="codex"] .entry { column-gap: clamp(56px, 6vw, 96px); }
-  [data-view="codex"] .entry:nth-child(even) .text { text-align: right; }
+  /* Standard rule: text in the left column is left-aligned, text in the right column right-aligned.
+     Commentary is on the left in odd entries and on the right in even ones; quotes and art are opposite. */
+  [data-view="codex"] .entry:nth-child(even) .text, [data-view="codex"] .entry:nth-child(odd) .voices { text-align: right; }
+  /* Captions follow the same rule, lined up with the edge of their image. */
+  [data-view="codex"] .voices figure { width: fit-content; margin-inline: auto; }
+  [data-view="codex"] .voices figcaption { width: 0; min-width: 100%; text-align: inherit; }
 }
 .year { font: 64px/1 var(--display); color: var(--accent); }
 .source { margin-top: 8px; font: 16px/1.5 var(--label); }
