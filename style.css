@@ -140,7 +140,7 @@ blockquote p::after { content: "\2002❞"; color: var(--accent); font-style: nor
 .timeline-head { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 #timeline h2 { font-size: clamp(48px, 6vw, 84px); line-height: 1; }
 .maze, .steps, .labyrinth-only { display: none; }
-.entry { padding: 40px 0 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; align-items: start; scroll-margin-top: 8px; }
+.entry { padding: 40px 0 clamp(88px, 10vw, 136px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; align-items: start; scroll-margin-top: 8px; }
 .entry:nth-child(even) .text { order: 2; }
 .year { font: 64px/1 var(--display); color: var(--accent); }
 .source { margin-top: 8px; font: 15px/1.5 var(--label); }
