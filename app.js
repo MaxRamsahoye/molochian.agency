@@ -16,6 +16,14 @@
   const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 
+  // Reserve each timeline image's space before it loads, so the page never shifts under the reader.
+  // Uses the width and height written in index.html; 560 matches the max-height in style.css.
+  document.querySelectorAll('.voices img').forEach((img) => {
+    const w = Number(img.getAttribute('width'));
+    const h = Number(img.getAttribute('height'));
+    if (w && h) img.style.width = `${Math.min(w, 560 * w / h)}px`;
+  });
+
   // Space the years evenly along the spiral. These numbers match the drawing in index.html.
   const point = (u) => {
     const r = 44.5 - 30.5 * u;
@@ -143,10 +151,41 @@
   const range = () => Math.max(0, root.scrollHeight - innerHeight);
   let queued = false;
 
+  // One mark per timeline entry, where the bar will have filled to when that entry is reached.
+  const marks = entries.map((entry, i) => {
+    const el = document.createElement('div');
+    el.className = 'date';
+    el.dataset.entry = i;
+    el.append(document.createElement('span'));
+    bar.append(el);
+    return { el, at: 0, labelledBy: -1 };
+  });
+  function placeMarks() {
+    if (isLabyrinth()) return;
+    const gap = narrow.matches ? 38 : 15; // the least room a label needs before the next
+    let last = -Infinity;
+    let labelled = -1;
+    marks.forEach((m, i) => {
+      const top = entries[i].getBoundingClientRect().top + scrollY - 8;
+      m.at = range() ? Math.max(0, Math.min(1, top / range())) : 0;
+      const y = m.at * innerHeight;
+      const text = entries[i].dataset.label;
+      const repeat = labelled >= 0 && text === entries[labelled].dataset.label;
+      const show = !repeat && y - last >= gap;
+      if (show) { last = y; labelled = i; }
+      m.labelledBy = repeat ? labelled : -1;
+      m.el.style.top = `${m.at * 100}%`;
+      m.el.classList.toggle('labelled', show);
+      m.el.firstChild.textContent = show ? text : '';
+    });
+  }
+
   function draw() {
     queued = false;
     const done = range() ? Math.max(0, Math.min(1, scrollY / range())) : 0;
     fill.style.transform = `scaleY(${done})`;
+    const now = marks.findLastIndex((m) => m.at <= done + 1e-4);
+    marks.forEach((m, i) => m.el.classList.toggle('now', i === now || (now >= 0 && i === marks[now].labelledBy)));
   }
   const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 
@@ -157,6 +196,8 @@
   bar.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
     e.preventDefault();
+    const date = e.target.closest('.date');
+    if (date) { entries[date.dataset.entry].scrollIntoView({ behavior: 'instant' }); return; }
     bar.setPointerCapture(e.pointerId);
     bar.classList.add('dragging');
     moveTo(e.clientY);
@@ -166,7 +207,8 @@
 
   root.classList.add('custom-bar');
   addEventListener('scroll', redraw, { passive: true });
-  addEventListener('resize', redraw);
-  new ResizeObserver(redraw).observe(document.body);
-  draw();
+  const refresh = () => { placeMarks(); redraw(); };
+  addEventListener('resize', refresh);
+  new ResizeObserver(refresh).observe(document.body);
+  refresh();
 })();
