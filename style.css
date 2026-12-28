@@ -168,8 +168,9 @@ blockquote p::after { content: "\2002❞"; color: var(--accent); font-style: nor
 .entry { padding: 40px 0 clamp(88px, 10vw, 136px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; align-items: start; scroll-margin-top: 8px; }
 .entry:nth-child(even) .text { order: 2; }
 @media (min-width: 821px) {
-  /* Narrow columns held to the outer edges, with open space between them. */
-  [data-view="codex"] .entry { grid-template-columns: repeat(2, min(50% - 24px, clamp(320px, 39%, 600px))); column-gap: 0; justify-content: space-between; }
+  /* The timeline sits in from the page edges; the inset sets how wide its two columns are. */
+  [data-view="codex"] #timeline { padding-inline: calc(var(--pad) + clamp(24px, 2.7vw, 39px) + max(0px, (100vw - 1440px) * .11)); }
+  [data-view="codex"] .entry { column-gap: clamp(56px, 6vw, 96px); }
   [data-view="codex"] .entry:nth-child(even) .text { text-align: right; }
 }
 .year { font: 64px/1 var(--display); color: var(--accent); }
